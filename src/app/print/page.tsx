@@ -55,7 +55,7 @@ export default function PrintPage() {
           <div className="photo"><img src="/media/id-photo.png" alt="" /></div>
         </div>
         <p className="intro">
-          문제를 정의하고, 기획하고, 직접 만들어 검증합니다. AI 수리논술 첨삭 서비스 &lsquo;수리넷&rsquo;을 1인 창업해 베타를 운영 중이고, OpenAI × 조코딩 파트너스 AX 인재전쟁(삼일PwC)에서 지원자 5,300명 중 본선 60명에 들었으며, 도메인 지식이 없던 데이터 사이언스 해커톤에서 우승했습니다. 사규 RAG 챗봇을 3주 만에 단독 배포했고, 토스증권 Open API 기반 AI 거래 앱을 17일 동안 혼자 만들었습니다. AI가 만든 결과물이라도 노트 없이 30초 안에 설명하지 못하면 제 것이 아니라고 생각합니다.
+          문제를 정의하고, 기획하고, 직접 만들어 검증합니다. AI 수리논술 첨삭 서비스 &lsquo;수리넷&rsquo;을 1인 창업해 베타를 운영 중이고, OpenAI × 조코딩 파트너스 AX 인재전쟁(삼일PwC)에서 지원자 5,300명 중 본선 60명에 들었으며, 도메인 지식이 없던 데이터 사이언스 해커톤에서 우승했습니다. HD현대중공업 사규 기반 HR RAG 챗봇을 단독으로 구축·배포했고, 토스증권 Open API 기반 AI 거래 앱을 혼자 설계·개발했습니다.
         </p>
         <div className="skills">{SKILLS.map((s) => <span key={s}>{s}</span>)}</div>
         <div className="toc">

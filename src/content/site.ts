@@ -113,7 +113,7 @@ export const projects: Project[] = [
   {
     slug: "ax-talent-war",
     title: "AX 인재전쟁 본선 — Trusted CEO Agent",
-    tagline: "지원 5,300명 중 본선 60명. 3시간 안에 만든 '믿고 결재할 수 있는' CEO 의사결정 에이전트",
+    tagline: "지원 5,300명 중 본선 60명. '믿고 결재할 수 있는' CEO 의사결정 에이전트",
     tags: ["AI 에이전트", "문제 정의", "상위 1%"],
     card: "ax",
     role: "기획·분석·구현·발표 1인 전 과정",
@@ -170,15 +170,15 @@ export const projects: Project[] = [
   {
     slug: "hhi-hr-rag",
     title: "HD현대중공업 HR RAG 챗봇",
-    tagline: "사규 문서로 답하는 사내 HR 챗봇을 3주 만에 단독 구축·배포 (마이메타 협업 데모)",
+    tagline: "사규 문서로 답하는 사내 HR 챗봇을 단독 구축·배포 (마이메타 협업 데모)",
     tags: ["RAG", "보안", "풀스택", "협업"],
     card: "hhi",
     role: "기획 참여 · 백엔드/프론트/인프라 단독 구현",
-    timeline: "2026.05 – 06 · 약 3주",
+    timeline: "2026.05 – 06",
     intro:
-      "마이메타와 협업해 HD현대중공업 사규 기반 한국어 RAG 챗봇을 만들었습니다. FastAPI + ChromaDB + Next.js로 3주 만에 배포했고, 사규를 외부로 내보낼 수 없다는 본사업 제약을 데모 단계에서 아키텍처로 먼저 풀었습니다.",
+      "마이메타와 협업해 HD현대중공업 사규 기반 한국어 RAG 챗봇을 만들었습니다. FastAPI + ChromaDB + Next.js로 구축·배포했고, 사규를 외부로 내보낼 수 없다는 본사업 제약을 데모 단계에서 아키텍처로 먼저 풀었습니다.",
     stats: [
-      { v: "3주", k: "기획 → 배포" },
+      { v: "8단계", k: "RAG 파이프라인" },
       { v: "8,520줄", k: "Python · TypeScript" },
       { v: "38건", k: "pytest 전부 통과" },
       { v: "4×4", k: "역할 × 민감도 RBAC" },
@@ -350,7 +350,7 @@ export const projects: Project[] = [
     role: "1인 개발",
     timeline: "2026.07.07 – 07.23",
     intro:
-      "토스·카카오페이가 증권 앱 시장을 양분한 이유는 '간소화'였습니다. 그 다음은 챗이라고 봤습니다. 토스증권 Open API로 실계좌를 연결해, 대화로 조회하고 제안받고, 자연어로 등록한 전략을 스케줄러가 실행하는 앱을 17일 동안 혼자 만들었습니다.",
+      "토스·카카오페이가 증권 앱 시장을 양분한 이유는 '간소화'였습니다. 그 다음은 챗이라고 봤습니다. 토스증권 Open API로 실계좌를 연결해, 대화로 조회하고 제안받고, 자연어로 등록한 전략을 스케줄러가 실행하는 앱을 혼자 만들었습니다.",
     stats: [
       { v: "13,757줄", k: "TS 파일 162개" },
       { v: "37개", k: "REST 엔드포인트" },
@@ -460,7 +460,7 @@ export const projects: Project[] = [
 
 export const services = [
   { id: "define", title: "문제 정의", body: "주어진 질문을 데이터가 말하는 질문으로 다시 씁니다. \"갱신할 것인가\"가 아니라 \"검토 없이 자동 확정되는 구조를 어떻게 끊을 것인가\"처럼요.", icon: "target", color: "#111111" },
-  { id: "prototype", title: "프로토타입", body: "덱이 아니라 배포된 제품으로 말합니다. RAG 챗봇 3주, 증권 AI 앱 17일, 본선 에이전트 3시간.", icon: "bolt", color: "#6366f1" },
+  { id: "prototype", title: "프로토타입", body: "덱이 아니라 배포된 제품으로 말합니다. 사규 RAG 챗봇, 증권 AI 거래 앱, CEO 의사결정 에이전트 — 전부 직접 만들어 돌렸습니다.", icon: "bolt", color: "#6366f1" },
   { id: "agents", title: "에이전트 설계", body: "LLM은 입구와 출구에만, 계산은 결정적 코드로. 권한은 retriever에서 먼저 자르고, 주문은 사람이 확인해야 나갑니다.", icon: "agent", color: "#0a84ff" },
   { id: "evals", title: "검증과 평가", body: "AI 생성 시드 쿼리 회귀 테스트, 명백 오답 통제 실험, 5-Fold OOF. 숫자로 증명되지 않으면 안 된 겁니다.", icon: "chart", color: "#17803d" },
 ];
