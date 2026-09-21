@@ -17,6 +17,7 @@ export default function Nav() {
   const isProject = pathname.startsWith("/work/");
   const isHobby = pathname.startsWith("/hobby/");
   const isSub = isProject || isHobby;
+  if (pathname.startsWith("/print")) return null;
 
   return (
     <>

@@ -1,0 +1,53 @@
+/* A4 print stylesheet — used only by /print */
+@page { size: A4; margin: 0; }
+html, body { background: #fff; }
+.pp { width: 210mm; min-height: 297mm; padding: 16mm 16mm 14mm; box-sizing: border-box; page-break-after: always; break-after: page; position: relative; background: #fff; color: #222; font-family: var(--font-sans), system-ui, sans-serif; overflow: hidden; }
+.pp:last-child { page-break-after: auto; break-after: auto; }
+.pp img { max-width: 100%; }
+.pp { height: 297mm; }
+.pp .foot { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #999; }
+.cover { display: flex; flex-direction: column; justify-content: center; }
+.cover .name { font-size: 34pt; font-weight: 600; letter-spacing: -1px; color: #111; line-height: 1.15; }
+.cover .role { font-size: 15pt; color: #555; margin-top: 6pt; }
+.cover .edu { font-size: 11.5pt; color: #222; margin-top: 22pt; line-height: 1.6; }
+.cover .contact { font-size: 10pt; color: #555; margin-top: 10pt; line-height: 1.7; }
+.cover .photo { width: 42mm; height: 55mm; border-radius: 10px; overflow: hidden; background: #eee; flex: none; }
+.cover .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover .row { display: flex; gap: 14mm; align-items: flex-start; }
+.cover .intro { font-size: 10.5pt; line-height: 1.75; color: #333; margin-top: 22pt; max-width: 150mm; word-break: keep-all; }
+.cover .skills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14pt; }
+.cover .skills span { font-size: 8.5pt; padding: 3px 9px; border-radius: 100px; background: #f2f2f4; color: #333; }
+.toc { margin-top: 26pt; border-top: 1px solid #e5e5e5; padding-top: 12pt; }
+.toc .h { font-size: 9pt; color: #999; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8pt; }
+.toc .r { display: flex; justify-content: space-between; font-size: 10pt; padding: 4pt 0; border-bottom: 1px solid #f0f0f0; }
+.toc .r b { font-weight: 500; color: #111; }
+.toc .r span { color: #777; }
+
+.proj .kicker { font-size: 8.5pt; color: #999; letter-spacing: 1px; text-transform: uppercase; }
+.proj h1 { font-size: 20pt; font-weight: 600; letter-spacing: -0.5px; color: #111; margin: 4pt 0 0; line-height: 1.25; word-break: keep-all; }
+.proj .tag { font-size: 10.5pt; color: #666; margin-top: 4pt; line-height: 1.5; word-break: keep-all; }
+.proj .meta { display: flex; gap: 18pt; font-size: 8.5pt; color: #777; margin-top: 8pt; }
+.proj .meta b { color: #333; font-weight: 500; }
+.proj .hero { margin-top: 10pt; border-radius: 8px; overflow: hidden; background: #f4f4f6; border: 1px solid #eee; }
+.proj .hero img { width: 100%; display: block; object-fit: cover; }
+.proj .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin-top: 10pt; }
+.proj .stat { padding: 8pt 10pt; border-radius: 8px; background: #f6f6f8; }
+.proj .stat .v { font-size: 14pt; font-weight: 600; color: #111; letter-spacing: -0.3px; word-break: keep-all; }
+.proj .stat .k { font-size: 7.5pt; color: #777; margin-top: 2pt; line-height: 1.3; }
+.proj .intro { font-size: 9.5pt; line-height: 1.7; color: #333; margin-top: 10pt; word-break: keep-all; }
+.proj .story p { font-size: 8.8pt; line-height: 1.65; color: #333; margin: 0 0 6pt; word-break: keep-all; }
+.proj h2 { font-size: 11pt; font-weight: 600; color: #111; margin: 12pt 0 4pt; }
+.proj .sec { margin-top: 10pt; }
+.proj .sec h3 { font-size: 10pt; font-weight: 600; color: #111; margin: 0; }
+.proj .sec .b { font-size: 8.5pt; color: #666; margin: 2pt 0 4pt; word-break: keep-all; }
+.proj .sec ul { margin: 0; padding-left: 12pt; }
+.proj .sec li { font-size: 8.5pt; line-height: 1.55; color: #333; margin: 1.5pt 0; word-break: keep-all; }
+.proj .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+.proj .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4pt; }
+.proj .chips span { font-size: 7.5pt; padding: 2px 7px; border-radius: 100px; background: #f2f2f4; color: #333; }
+.proj .fig { border-radius: 8px; overflow: hidden; border: 1px solid #eee; background: #f4f4f6; }
+.proj .fig img { width: 100%; display: block; }
+.proj .figs { display: grid; gap: 8pt; margin-top: 8pt; }
+.proj .cap { font-size: 7.5pt; color: #888; margin-top: 3pt; }
+.proj .phones { display: flex; gap: 8pt; justify-content: center; }
+.proj .phones img { height: 64mm; width: auto; border-radius: 10px; border: 1px solid #e5e5e5; }
