@@ -80,7 +80,7 @@ export function MediaBlock({ media, big = false }: { media: Media; big?: boolean
   }
   if (media.type === "gallery") {
     return (
-      <div className="gallery">
+      <div className={media.size === "lg" ? "gallery gallery-lg" : "gallery"}>
         {media.images.map((im) => (
           <div key={im.src} className="win gallery-item">
             <Image src={im.src} alt={im.alt} width={im.w} height={im.h} sizes="560px" style={{ height: "100%", width: "auto", display: "block" }} />

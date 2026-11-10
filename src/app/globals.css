@@ -370,13 +370,24 @@ h1, h2, h3, p { margin: 0; }
 .gallery { position: absolute; left: 0; right: 0; bottom: 24px; top: 96px; display: flex; gap: 12px; overflow-x: auto; padding: 4px 24px 12px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .gallery::-webkit-scrollbar { display: none; }
 .gallery-item { flex: none; height: 272px; scroll-snap-align: start; }
+.gallery-lg { top: 120px; }
+.gallery-lg .gallery-item { height: 440px; }
+/* 장(chapter) 카드와 장 페이지 */
+.chapter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.chapter-card { position: relative; display: flex; flex-direction: column; min-height: 240px; padding: 22px 22px 72px; border-radius: 20px; background: var(--win); box-shadow: var(--sh-card); text-decoration: none; color: var(--text); transition: box-shadow 0.3s; }
+.chapter-card:hover { box-shadow: var(--sh-hover); }
+.chapter-go { position: absolute; right: 20px; bottom: 20px; }
+@media (max-width: 1023px) { .chapter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .chapter-grid { grid-template-columns: minmax(0, 1fr); } .chapter-card { min-height: 0; } }
+.chapter-no { align-self: flex-start; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink); background: var(--tile); border-radius: 999px; padding: 4px 12px; }
+.chapter-nav { display: flex; flex-direction: column; justify-content: space-between; min-height: 180px; }
 .tile-media { position: absolute; left: 0; right: 0; top: 120px; bottom: 0; }
 .tile-media.tall { top: 150px; }
 .section-body { display: flex; flex-direction: column; gap: 0; }
 .section-body .tile-p { word-break: keep-all; }
 .hero-h1, .tile-p, .tile-sub, .tile-h { word-break: keep-all; }
 .link-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-@media (max-width: 639px) { .gallery-item { height: 220px; } .stat .v { font-size: 26px; line-height: 30px; } }
+@media (max-width: 639px) { .gallery-item { height: 220px; } .gallery-lg .gallery-item { height: 320px; } .stat .v { font-size: 26px; line-height: 30px; } }
 
 /* ---------- hero with photo ---------- */
 .hero-row { display: flex; align-items: center; gap: 40px; }

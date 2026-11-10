@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects, site } from "@/content/site";
 import { MediaBlock } from "@/components/Media";
+import SectionTiles from "@/components/SectionTiles";
+import Link from "next/link";
 import Footer from "@/components/Footer";
 import { ArrowUpRight } from "@/components/Icons";
 
@@ -65,6 +67,24 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className="chips">{p.tools.map((s) => <span key={s} className="chip" style={{ background: "var(--win)", boxShadow: "var(--sh-card)" }}>{s}</span>)}</div>
         </section>
 
+        {/* 여러 장으로 나눠 읽는 프로젝트 — 장 목록 */}
+        {p.chapters && (
+          <section className="tile xl span-4 auto">
+            <h2 className="tile-h">{p.chapters.length}개의 장으로 읽기</h2>
+            <p className="tile-p" style={{ marginTop: 6 }}>장마다 한 페이지씩, 처음부터 순서대로 읽거나 궁금한 장만 골라 읽을 수 있습니다.</p>
+            <div className="chapter-grid">
+              {p.chapters.map((c) => (
+                <Link key={c.slug} href={`/work/${p.slug}/${c.slug}`} className="chapter-card">
+                  <span className="chapter-no">{c.no}</span>
+                  <h3 className="tile-title" style={{ fontSize: 22, lineHeight: "28px", marginTop: 14 }}>{c.title}</h3>
+                  <p className="tile-p" style={{ marginTop: 8, fontSize: 14, lineHeight: "21px" }}>{c.summary}</p>
+                  <span className="circle-btn chapter-go" aria-hidden><ArrowUpRight /></span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Sections — text tile + media tile pairs */}
         {p.sections.map((s) => (
           <SectionTiles key={s.title} s={s} />
@@ -73,39 +93,5 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <Footer />
       </div>
     </main>
-  );
-}
-
-function SectionTiles({ s }: { s: (typeof projects)[number]["sections"][number] }) {
-  const text = (
-    <section className="tile xl span-2 auto">
-      <h2 className="tile-title" style={{ fontSize: 22, lineHeight: "28px" }}>{s.title}</h2>
-      <p className="tile-sub" style={{ fontSize: 15, lineHeight: "23px", marginTop: 8 }}>{s.blurb}</p>
-      {s.body?.map((t) => <p key={t.slice(0, 20)} className="tile-p" style={{ marginTop: 12 }}>{t}</p>)}
-      {s.bullets && <ul className="bullets">{s.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
-    </section>
-  );
-  if (!s.media) return text;
-  if (s.media.type === "gallery") {
-    return (
-      <>
-        <section className="tile span-4" style={{ minHeight: 420 }}>
-          <h2 className="tile-title" style={{ fontSize: 22, lineHeight: "28px" }}>{s.title}</h2>
-          <p className="tile-sub" style={{ fontSize: 15, lineHeight: "23px", marginTop: 8 }}>{s.blurb}</p>
-          <MediaBlock media={s.media} />
-        </section>
-      </>
-    );
-  }
-  return (
-    <>
-      <section className="tile xl span-2 rows-2">
-        <h2 className="tile-title" style={{ fontSize: 22, lineHeight: "28px" }}>{s.title}</h2>
-        <p className="tile-sub" style={{ fontSize: 15, lineHeight: "23px", marginTop: 8 }}>{s.blurb}</p>
-        {s.body?.map((t) => <p key={t.slice(0, 20)} className="tile-p" style={{ marginTop: 12 }}>{t}</p>)}
-        {s.bullets && <ul className="bullets">{s.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
-      </section>
-      <section className="tile xl span-2 rows-2"><MediaBlock media={s.media} /></section>
-    </>
   );
 }
