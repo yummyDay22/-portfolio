@@ -28,7 +28,10 @@ export type StoryMedia =
   | { kind: "screen"; img: Img }
   | { kind: "card"; img: Img }
   | { kind: "phone"; img: Img }
-  | { kind: "cards"; imgs: Img[] };
+  | { kind: "cards"; imgs: Img[] }
+  /* 글자가 많은 그림은 이미지 대신 직접 그린다 (StoryDiagrams) */
+  | { kind: "pipeline" }
+  | { kind: "signups" };
 export type StoryStep = { title: string; body?: string; bullets?: string[]; media: StoryMedia };
 export type StoryChapter = { id: string; no: string; label: string; title: string; lead: string; steps: StoryStep[] };
 
@@ -73,7 +76,6 @@ export const projects: Project[] = [
       "수리논술은 대다수에게 정시의 '예비 카드'라 큰돈을 쓰기 어렵고, 전문 학원은 수도권에 몰려 있으며, 1대1 첨삭은 비싸고 느립니다. 손으로 푼 답안을 사진 한 장으로 받아, 그 대학 입학처 기준으로 소문항마다 점수·감점 사유·고친 풀이를 돌려주는 서비스로 이 빈칸을 노렸습니다.",
     stats: [
       { v: "25개 대학", k: "기출 243회분 · 대학별 채점기준" },
-      { v: "131명", k: "가입 (내부 계정 제외)" },
       { v: "1,758개", k: "첨삭 컨셉 지식베이스" },
       { v: "웹·iOS·Android", k: "2026.10 앱 출시" },
     ],
@@ -104,7 +106,7 @@ export const projects: Project[] = [
           {
             title: "반복 가능한 사이클로 시작",
             body: "한 번에 대박을 노리지 않고 사이클을 갖췄습니다. 기회 감지 → 현장 조사 → AI로 풀 지점 설계 → MVP → 작게 시행 → 가설이 맞으면 확대. 2026년 3월 첫 가입자를 받고, 5월에 베타 1기를 모집했습니다.",
-            media: { kind: "screen", img: { src: "/media/surinet/pitch-cover.jpg", alt: "손으로 쓴 수리논술 답안, 대학별 채점기준으로 제출 즉시 첨삭", w: 1600, h: 900 } },
+            media: { kind: "screen", img: { src: "/media/surinet/pitch-roadmap.jpg", alt: "첫 시즌에 검증하고, 2028 시즌에 키운다 — 로드맵", w: 1600, h: 900 } },
           },
           {
             title: "해법 — 사진 한 장이면 입학처 기준 첨삭",
@@ -137,7 +139,7 @@ export const projects: Project[] = [
           {
             title: "전체 구조 — LLM은 판단만, 점수는 코드가",
             body: "LLM은 읽고 판단하는 4단계에만 쓰고, 배점·합계·누락·환불처럼 틀리면 안 되는 일은 결정적 코드가 합니다. 모든 호출은 OpenAI Responses API 함수 하나로 모으고, 429·5xx만 재시도하며 조용한 대체(fallback)는 두지 않았습니다. 단계마다 입력과 출력이 남아 사고가 나면 그 단계만 고칩니다.",
-            media: { kind: "screen", img: { src: "/media/surinet/diagram-pipeline.jpg", alt: "첨삭 파이프라인 7단계", w: 2400, h: 1350 } },
+            media: { kind: "pipeline" },
           },
           {
             title: "읽기 — OCR은 '고치지 않게' 만드는 게 핵심",
@@ -261,7 +263,7 @@ export const projects: Project[] = [
           {
             title: "결과 — 유료 광고 없이 누적 131명",
             body: "베타 1기 모집(5월)과 출시 이벤트·앱 출시(10월)에 가입이 몰렸습니다. 10월 한 달에만 48명이 가입했습니다.",
-            media: { kind: "screen", img: { src: "/media/surinet/diagram-signups.jpg", alt: "월별 가입자 수", w: 2400, h: 1500 } },
+            media: { kind: "signups" },
           },
         ],
       },

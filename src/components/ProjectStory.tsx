@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Project, StoryChapter, StoryMedia } from "@/content/site";
 import { ArrowUpRight } from "./Icons";
+import { PipelineDiagram, SignupsChart } from "./StoryDiagrams";
 
 /*
  * 프로젝트 한 편을 위에서 아래로 쭉 읽는 스크롤 스토리.
@@ -53,18 +54,18 @@ export default function ProjectStory({ p }: { p: Project }) {
         <div className="story-hero-visual" aria-hidden>
           {p.hero.type === "image" && (
             <div className="story-hero-win">
-              <Image src={p.hero.img.src} alt="" width={p.hero.img.w} height={p.hero.img.h} sizes="(max-width: 900px) 100vw, 760px" priority />
+              <Image src={p.hero.img.src} alt="" width={p.hero.img.w} height={p.hero.img.h} sizes="(max-width: 900px) 100vw, 760px" quality={90} priority />
             </div>
           )}
           {p.storyHeroCard && (
             <div className="story-hero-card">
-              <Image src={p.storyHeroCard.src} alt="" width={p.storyHeroCard.w} height={p.storyHeroCard.h} sizes="220px" priority />
+              <Image src={p.storyHeroCard.src} alt="" width={p.storyHeroCard.w} height={p.storyHeroCard.h} sizes="240px" quality={90} priority />
             </div>
           )}
         </div>
       </section>
 
-      <section className="story-stats">
+      <section className="story-stats" style={{ ["--n" as string]: p.stats.length }}>
         {p.stats.map((s) => (
           <div key={s.k} className="stat">
             <div className="v">{s.v}</div>
@@ -153,12 +154,14 @@ function Chapter({ c }: { c: StoryChapter }) {
 }
 
 function MediaView({ m }: { m: StoryMedia }) {
+  if (m.kind === "pipeline") return <PipelineDiagram />;
+  if (m.kind === "signups") return <SignupsChart />;
   if (m.kind === "cards") {
     return (
       <div className={`story-cards n${m.imgs.length}`}>
         {m.imgs.map((im) => (
           <div key={im.src} className="story-cards-item">
-            <Image src={im.src} alt={im.alt} width={im.w} height={im.h} sizes="(max-width: 900px) 45vw, 320px" />
+            <Image src={im.src} alt={im.alt} width={im.w} height={im.h} sizes="(max-width: 900px) 45vw, 360px" quality={90} />
           </div>
         ))}
       </div>
@@ -168,14 +171,14 @@ function MediaView({ m }: { m: StoryMedia }) {
     return (
       <div className="phone story-phone">
         <div className="phone-screen" style={{ position: "relative" }}>
-          <Image src={m.img.src} alt={m.img.alt} fill sizes="320px" style={{ objectFit: "cover", objectPosition: "top" }} />
+          <Image src={m.img.src} alt={m.img.alt} fill sizes="400px" quality={90} style={{ objectFit: "cover", objectPosition: "top" }} />
         </div>
       </div>
     );
   }
   return (
     <div className={m.kind === "screen" ? "story-media screen" : "story-media card"}>
-      <Image src={m.img.src} alt={m.img.alt} width={m.img.w} height={m.img.h} sizes="(max-width: 900px) 100vw, 820px" />
+      <Image src={m.img.src} alt={m.img.alt} width={m.img.w} height={m.img.h} sizes="(max-width: 900px) 100vw, 900px" quality={90} />
     </div>
   );
 }
