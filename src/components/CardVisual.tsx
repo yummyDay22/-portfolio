@@ -72,8 +72,11 @@ export default function CardVisual({ p }: { p: Project }) {
     case "surinet":
       return (
         <div className="mock" aria-hidden>
-          <div className="win" style={{ left: 0, right: 0, top: 0 }}>
-            <Image src="/media/surinet-home.png" alt="" width={2846} height={1750} sizes="700px" style={{ width: "100%", height: "auto", display: "block" }} />
+          <div className="win" style={{ left: 0, right: 64, top: 0 }}>
+            <Image src="/media/surinet/web-landing.jpg" alt="" width={1600} height={1000} sizes="640px" style={{ width: "100%", height: "auto", display: "block" }} />
+          </div>
+          <div className="win" style={{ right: 0, top: 96, width: 164, borderRadius: 18, overflow: "hidden" }}>
+            <Image src="/media/surinet/app-2-home.jpg" alt="" width={900} height={1957} sizes="180px" style={{ width: "100%", height: "auto", display: "block" }} />
           </div>
         </div>
       );

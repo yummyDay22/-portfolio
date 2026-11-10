@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { projects, site } from "@/content/site";
 import { MediaBlock } from "@/components/Media";
 import SectionTiles from "@/components/SectionTiles";
-import Link from "next/link";
+import ProjectStory from "@/components/ProjectStory";
 import Footer from "@/components/Footer";
 import { ArrowUpRight } from "@/components/Icons";
 
@@ -21,6 +21,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) notFound();
+  /* 스크롤 스토리로 쓴 프로젝트는 타일 대신 한 페이지 이야기로 */
+  if (p.storyChapters) {
+    return (
+      <main className="page story-page">
+        <ProjectStory p={p} />
+        <div className="grid" style={{ marginTop: 16 }}><Footer /></div>
+      </main>
+    );
+  }
 
   return (
     <main className="page">
@@ -66,24 +75,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <p className="tile-p" style={{ color: "var(--faint)", marginBottom: 12 }}>도구</p>
           <div className="chips">{p.tools.map((s) => <span key={s} className="chip" style={{ background: "var(--win)", boxShadow: "var(--sh-card)" }}>{s}</span>)}</div>
         </section>
-
-        {/* 여러 장으로 나눠 읽는 프로젝트 — 장 목록 */}
-        {p.chapters && (
-          <section className="tile xl span-4 auto">
-            <h2 className="tile-h">{p.chapters.length}개의 장으로 읽기</h2>
-            <p className="tile-p" style={{ marginTop: 6 }}>장마다 한 페이지씩, 처음부터 순서대로 읽거나 궁금한 장만 골라 읽을 수 있습니다.</p>
-            <div className="chapter-grid">
-              {p.chapters.map((c) => (
-                <Link key={c.slug} href={`/work/${p.slug}/${c.slug}`} className="chapter-card">
-                  <span className="chapter-no">{c.no}</span>
-                  <h3 className="tile-title" style={{ fontSize: 22, lineHeight: "28px", marginTop: 14 }}>{c.title}</h3>
-                  <p className="tile-p" style={{ marginTop: 8, fontSize: 14, lineHeight: "21px" }}>{c.summary}</p>
-                  <span className="circle-btn chapter-go" aria-hidden><ArrowUpRight /></span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
 
         {/* Sections — text tile + media tile pairs */}
         {p.sections.map((s) => (
