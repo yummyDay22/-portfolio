@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { projects, site } from "@/content/site";
+import { site } from "@/content/site";
+import { allProjects } from "@/lib/contests";
 import { MediaBlock } from "@/components/Media";
 import SectionTiles from "@/components/SectionTiles";
 import ProjectStory from "@/components/ProjectStory";
@@ -8,18 +9,18 @@ import Footer from "@/components/Footer";
 import { ArrowUpRight } from "@/components/Icons";
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return allProjects().map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const p = projects.find((x) => x.slug === slug);
+  const p = allProjects().find((x) => x.slug === slug);
   return { title: p ? `${p.title} — ${site.name}` : site.fullName, description: p?.tagline };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const p = projects.find((x) => x.slug === slug);
+  const p = allProjects().find((x) => x.slug === slug);
   if (!p) notFound();
   /* 스크롤 스토리로 쓴 프로젝트는 타일 대신 한 페이지 이야기로 */
   if (p.storyChapters) {
@@ -64,7 +65,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         {/* Long story short */}
         <section className="tile xl span-2 auto">
-          <h2 className="tile-h">Long story short</h2>
+          <h2 className="tile-h">{p.storyTitle ?? "Long story short"}</h2>
           <div style={{ marginTop: 16 }}>{p.story.map((t) => <p key={t.slice(0, 24)} className="tile-p" style={{ fontSize: 15, lineHeight: "24px" }}>{t}</p>)}</div>
         </section>
         <section className="tile auto">

@@ -4,7 +4,7 @@ import { MediaBlock, Pic } from "@/components/Media";
 /* 프로젝트·장 페이지 공용: 글 타일 + 미디어 타일 한 쌍 */
 export default function SectionTiles({ s }: { s: Section }) {
   const text = (
-    <section className="tile xl span-2 auto">
+    <section className={`tile xl ${s.wide ? "span-4" : "span-2"} auto`}>
       <h2 className="tile-title" style={{ fontSize: 22, lineHeight: "28px" }}>{s.title}</h2>
       <p className="tile-sub" style={{ fontSize: 15, lineHeight: "23px", marginTop: 8 }}>{s.blurb}</p>
       {s.body?.map((t) => <p key={t.slice(0, 20)} className="tile-p" style={{ marginTop: 12 }}>{t}</p>)}

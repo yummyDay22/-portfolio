@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { companies, explorations, projects, services, site } from "@/content/site";
+import { companies, explorations, services, site } from "@/content/site";
+import { allProjects } from "@/lib/contests";
 import ProjectCard from "@/components/ProjectCard";
 import Footer from "@/components/Footer";
 import { MiniMock } from "@/components/MiniMocks";
@@ -16,7 +17,7 @@ export default function Home() {
               <h1 className="hero-h1">
                 <b>HELLO</b>, MY name is <b>Hoseong</b>. I am <b>AI Product Builder</b>
               </h1>
-              <p className="hero-meta">1인 창업(수리넷), 삼일PwC AX 인재전쟁 상위 1%, 데이터 사이언스 해커톤 우승, 개인 프로젝트 등 기획·구현·검증 1인 개발</p>
+              <p className="hero-meta">1인 창업(수리넷), 삼일PwC AX 인재전쟁 상위 1%, 데이터 사이언스 해커톤 우승, 대학생 수학 경시대회 은상, 개인 프로젝트 등 기획·구현·검증 1인 개발</p>
               <div className="hero-actions">
                 <a className="btn btn-primary" href={`mailto:${site.email}`}>프로젝트 제안하기 <ArrowUpRight className="arrow" /></a>
                 <a className="btn btn-outline" href="#work">작업 보기</a>
@@ -30,7 +31,7 @@ export default function Home() {
 
         {/* Projects — 2-col cards */}
         <span id="work" style={{ position: "absolute", marginTop: -100 }} aria-hidden />
-        {projects.map((p) => <ProjectCard key={p.slug} p={p} />)}
+        {allProjects().map((p) => <ProjectCard key={p.slug} p={p} />)}
 
         {/* Services — danielsun "Everything your product needs" */}
         <section className="tile xl span-2" style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>

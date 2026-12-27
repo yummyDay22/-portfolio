@@ -7,9 +7,6 @@ export const site = {
   socials: [
     { id: "github", label: "GitHub", href: "https://github.com/yummyDay22" },
     { id: "instagram", label: "Instagram", href: "https://www.instagram.com/ho_se0ng/" },
-    { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/" },
-    { id: "youtube", label: "YouTube", href: "https://www.youtube.com/" },
-    { id: "readcv", label: "Read.cv", href: "https://read.cv/" },
   ],
   cv: "/resume-hoseong.pdf",
 };
@@ -20,7 +17,7 @@ export type Media =
   | { type: "image"; frame?: "win" | "phone" | "none"; img: Img }
   | { type: "gallery"; images: Img[]; size?: "lg" };
 
-/* wide: 그림·그래프처럼 가로로 넓게 봐야 하는 이미지를 한 줄 전체로 */
+/* wide: 그림·그래프처럼 가로로 넓게 봐야 하는 이미지나, 짝이 없는 글을 한 줄 전체로 */
 export type Section = { title: string; blurb: string; body?: string[]; bullets?: string[]; media?: Media; wide?: boolean };
 
 /* 스크롤 스토리 (/work/[slug] 를 한 페이지로): 왼쪽에 큰 그림이 고정되고 오른쪽 설명이 지나가면 그림이 바뀐다 */
@@ -40,12 +37,14 @@ export type Project = {
   title: string;
   tagline: string;
   tags: string[];
-  card: "hhi" | "jeonse" | "stockchat" | "ax" | "surinet" | "combi" | "feeder";
+  /* contest: 대회 기록(src/content/contests)에서 만든 카드. 대표 이미지 한 장만 쓴다 */
+  card: "hhi" | "jeonse" | "stockchat" | "ax" | "surinet" | "combi" | "feeder" | "contest";
   role: string;
   timeline: string;
   intro: string;
   stats: { v: string; k: string }[];
   story: string[];
+  storyTitle?: string;
   services: string[];
   tools: string[];
   links?: { label: string; href: string }[];

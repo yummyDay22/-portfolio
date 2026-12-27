@@ -88,6 +88,14 @@ export default function CardVisual({ p }: { p: Project }) {
           </div>
         </div>
       );
+    case "contest":
+      return p.hero.type === "image" ? (
+        <div className="mock" aria-hidden>
+          <div className="win" style={{ left: 0, right: 0, top: 0, aspectRatio: "16 / 10", background: "#fff" }}>
+            <Image src={p.hero.img.src} alt="" fill sizes="640px" style={{ objectFit: "cover", objectPosition: "top" }} />
+          </div>
+        </div>
+      ) : null;
     case "feeder":
       return (
         <div className="mock" aria-hidden>
