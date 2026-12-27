@@ -132,13 +132,20 @@ function total(list) {
   const to = D.map((_, i) => sum(list.map(t => days(t, netOf(t)) * t.to[i] / 100)));
   return { rep, net, redo: rep - net, to, open: net - sum(to), rate: net ? sum(to) / net * 100 : 0 };
 }
+// 화면에 적는 정수. 따로 반올림하면 더했을 때 1이 어긋나서, 합이 맞도록 나머지가 큰 칸부터 1씩 채운다
+function shown(r) {
+  const rep = Math.round(r.rep), net = Math.round(r.net), parts = [...r.to, r.open].map(v => Math.max(0, v)), out = parts.map(Math.floor);
+  const order = parts.map((v, i) => [v - out[i], i]).sort((a, b) => b[0] - a[0]);
+  for (let k = 0, rest = net - sum(out); k < rest; k++) out[order[k % order.length][1]]++;
+  return { rep, net, redo: rep - net, to: out.slice(0, -1), open: out.at(-1) };
+}
 const n0 = v => Math.round(v).toLocaleString('ko-KR');
 const n1 = v => (Math.round(v * 10) / 10).toLocaleString('ko-KR');
 const label = t => t.name.trim() || '이름 없는 팀';
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
 function drawFlow() {
-  const svg = $('flow'), W = svg.clientWidth, H = 330, r = total(teams);
+  const svg = $('flow'), W = svg.clientWidth, H = 330, r = total(teams), q = shown(r);
   if (!W) return;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
   if (r.rep <= 0) { put('text', { x: 0, y: 40, 'font-size': 16 }, '아낀 시간이 아직 없습니다.'); return; }
@@ -154,22 +161,22 @@ function drawFlow() {
     if (h > big + small + 14) { put('text', { x: x + 10, y: y + big + 6, 'font-size': big, style: `color:${color}` }, a); put('text', { x: x + 10, y: y + big + small + 13, 'font-size': small, style: `color:${color};font-weight:500` }, b); }
     else if (h > small + 6) put('text', { x: x + 10, y: y + h / 2 + small * .36, 'font-size': small, style: `color:${color}` }, `${b} ${a}`);
   };
-  node(x[0], top, bw, r.rep * u, '#1f1f1f', '#fff', n0(r.rep) + '일', '보고된 절감');
-  node(x[1], top, bw, hN, 'var(--fill)', '#fff', n0(r.net) + '일', phone ? '진짜 절감' : '진짜 아낀 시간');
-  node(x[1], top + hN + g, bw, hR, 'var(--gray)', 'var(--ink)', n0(r.redo) + '일', '고친 시간');
-  const list = [...D.map((n, i) => [n, r.to[i]]), ['미정', r.open]], min = 34, gap = 8, free = H - 8 - gap * 4 - min * 5;
+  node(x[0], top, bw, r.rep * u, '#1f1f1f', '#fff', n0(q.rep) + '일', '보고된 절감');
+  node(x[1], top, bw, hN, 'var(--fill)', '#fff', n0(q.net) + '일', phone ? '진짜 절감' : '진짜 아낀 시간');
+  node(x[1], top + hN + g, bw, hR, 'var(--gray)', 'var(--ink)', n0(q.redo) + '일', '고친 시간');
+  const list = [...D.map((n, i) => [n, r.to[i], q.to[i]]), ['미정', r.open, q.open]], min = 34, gap = 8, free = H - 8 - gap * 4 - min * 5;
   let y = top, a = top;
-  list.forEach(([n, v], i) => {
+  list.forEach(([n, v, day], i) => {
     const h = min + (r.net ? free * v / r.net : 0), s = v * u, open = i === 4;
     if (v > 0) band(x[1] + bw, a, a + s, x[2], y, y + h, open ? 'var(--gray)' : 'var(--flow)');
     a += s;
     put('rect', { x: x[2] + 1, y: y + 1, width: w3 - 2, height: h - 2, fill: open ? 'var(--bg)' : 'var(--pink)', ...(open ? { stroke: 'var(--red)', 'stroke-width': 2, 'stroke-dasharray': '6 4' } : {}) });
     const two = phone && h >= 44, t = put('text', { x: x[2] + 10, y: y + h / 2 + (two ? -3 : 5), 'font-size': phone ? 13 : 16, style: open ? 'color:var(--red)' : '' }, two || !phone ? n : n.replace('다른 팀 ', ''));
-    if (two) put('text', { x: x[2] + 10, y: y + h / 2 + 14, 'font-size': 13, style: 'font-weight:500' }, n0(v) + '일');
-    else put('text', { x: W - 10, y: y + h / 2 + 5, 'font-size': phone ? 13 : 16, 'text-anchor': 'end', style: 'font-weight:500' }, n0(v) + (phone ? '' : '일'));
+    if (two) put('text', { x: x[2] + 10, y: y + h / 2 + 14, 'font-size': 13, style: 'font-weight:500' }, n0(day) + '일');
+    else put('text', { x: W - 10, y: y + h / 2 + 5, 'font-size': phone ? 13 : 16, 'text-anchor': 'end', style: 'font-weight:500' }, n0(day) + (phone ? '' : '일'));
     y += h + gap;
   });
-  svg.setAttribute('aria-label', `보고된 절감 ${n0(r.rep)}일에서 고친 시간 ${n0(r.redo)}일을 빼면 ${n0(r.net)}일. 행선지 미정 ${n0(r.open)}일.`);
+  svg.setAttribute('aria-label', `보고된 절감 ${n0(q.rep)}일에서 고친 시간 ${n0(q.redo)}일을 빼면 ${n0(q.net)}일. 행선지 미정 ${n0(q.open)}일.`);
 }
 function drawTeams() {
   $('teams').replaceChildren(...teams.map((t, i) => {
@@ -192,9 +199,9 @@ function drawEdit(full) {
   $('del').disabled = teams.length < 2;
 }
 function reportParts() {
-  const r = total(teams), assumed = teams.some(t => t.unknown), rows = [];
-  rows.push([['보고된 절감은 1년에 '], [n0(r.rep) + '일', '팀 보고'], ['입니다. AI 결과를 고친 시간 '], [n0(r.redo) + '일', assumed ? '가정 포함' : '기록', assumed], ['을 빼면 진짜 아낀 시간은 '], [n0(r.net) + '일', '계산'], ['입니다.']]);
-  rows.push([['이 가운데 행선지가 정해진 시간은 '], [Math.round(r.rate) + '%', '계산'], ['이고, '], [n0(r.open) + '일', '계산'], ['은 아직 미정입니다.']]);
+  const r = total(teams), q = shown(r), assumed = teams.some(t => t.unknown), rows = [];
+  rows.push([['보고된 절감은 1년에 '], [n0(q.rep) + '일', '팀 보고'], ['입니다. AI 결과를 고친 시간 '], [n0(q.redo) + '일', assumed ? '가정 포함' : '기록', assumed], ['을 빼면 진짜 아낀 시간은 '], [n0(q.net) + '일', '계산'], ['입니다.']]);
+  rows.push([['이 가운데 행선지가 정해진 시간은 '], [Math.round(r.rate) + '%', '계산'], ['이고, '], [n0(q.open) + '일', '계산'], ['은 아직 미정입니다.']]);
   const over = teams.filter(t => netOf(t) > LINE), big = over.filter(t => t.people >= SMALL).map(label), few = over.length - big.length;
   const who = [...big, ...(few ? [`작은 팀 ${few}곳`] : [])];
   rows.push([[who.length ? `직무를 다시 볼 곳: ${who.join(', ')}.` : '직무를 다시 볼 만큼 시간이 남은 팀은 없습니다.']]);
@@ -204,7 +211,7 @@ function reportParts() {
 }
 function drawReport() {
   $('report').replaceChildren(...reportParts().map(row => { const p = el('p'); row.forEach(([t, g, weak]) => { if (!g) return p.append(t); const u = el('span', 'unit'); u.append(el('b', '', t), el('mark', weak ? 'weak' : '', g)); p.append(u); }); return p; }));
-  const r = total(teams); $('kpi').textContent = Math.round(r.rate) + '%'; $('kpisub').textContent = `진짜 아낀 ${n0(r.net)}일 중 ${n0(r.net - r.open)}일`;
+  const r = total(teams), q = shown(r); $('kpi').textContent = Math.round(r.rate) + '%'; $('kpisub').textContent = `진짜 아낀 ${n0(q.net)}일 중 ${n0(q.net - q.open)}일`;
 }
 function draw(full) { drawFlow(); drawTeams(); drawEdit(full); drawReport(); keep(); }
 
