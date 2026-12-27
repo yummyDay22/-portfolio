@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { site, story } from "@/content/site";
+import awards from "@/content/awards.json";
 import { categories, countPosts, latestPost } from "@/lib/hobby";
 import Footer from "@/components/Footer";
 import { ArrowUpRight } from "@/components/Icons";
@@ -77,6 +78,18 @@ export default function About() {
             <p className="tile-h" style={{ marginTop: 10 }}>긴 버전은 한 장으로.</p>
           </div>
           <a className="btn btn-outline" href={site.cv} target="_blank" rel="noreferrer" style={{ alignSelf: "flex-start" }}>이력서 보기 (PDF) <ArrowUpRight className="arrow" /></a>
+        </section>
+
+        <section className="tile xl span-4 auto">
+          <p className="tile-p" style={{ color: "var(--faint)", marginBottom: 14 }}>수상</p>
+          <div className="list">
+            {awards.map((a) => (
+              <div key={`${a.date}-${a.title}`} className="list-row">
+                <div><div className="k" style={{ wordBreak: "keep-all" }}>{a.title} {a.prize}</div>{a.org && <div className="d">{a.org}</div>}</div>
+                <span className="v">{a.date}</span>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section className="tile xl span-4 auto" style={{ minHeight: 200, display: "flex", alignItems: "center" }}>

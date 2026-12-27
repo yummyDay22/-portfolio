@@ -1,8 +1,12 @@
 /* A4 print stylesheet — used only by /print */
+/* 어느 컴퓨터에서 뽑아도 한글이 같게 나오도록 글꼴을 같이 둔다 */
+@font-face { font-family: "Pretendard Print"; font-weight: 400; src: url(/fonts/Pretendard-Regular.woff2) format("woff2"); }
+@font-face { font-family: "Pretendard Print"; font-weight: 500; src: url(/fonts/Pretendard-Medium.woff2) format("woff2"); }
+@font-face { font-family: "Pretendard Print"; font-weight: 600 700; src: url(/fonts/Pretendard-SemiBold.woff2) format("woff2"); }
 @page { size: A4; margin: 0; }
 html, body { background: #fff; }
-.pp { width: 210mm; min-height: 297mm; padding: 16mm 16mm 14mm; box-sizing: border-box; page-break-after: always; break-after: page; position: relative; background: #fff; color: #222; font-family: var(--font-sans), system-ui, sans-serif; overflow: hidden; }
-.pp:last-child { page-break-after: auto; break-after: auto; }
+.pp { width: 210mm; min-height: 297mm; padding: 16mm 16mm 14mm; box-sizing: border-box; page-break-after: always; break-after: page; position: relative; background: #fff; color: #222; font-family: "Pretendard Print", var(--font-sans), system-ui, sans-serif; overflow: hidden; }
+.pp:last-of-type { page-break-after: auto; break-after: auto; }
 .pp img { max-width: 100%; }
 .pp { height: 297mm; }
 .pp .foot { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #999; }
@@ -17,7 +21,7 @@ html, body { background: #fff; }
 .cover .intro { font-size: 10.5pt; line-height: 1.75; color: #333; margin-top: 22pt; max-width: 150mm; word-break: keep-all; }
 .cover .skills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14pt; }
 .cover .skills span { font-size: 8.5pt; padding: 3px 9px; border-radius: 100px; background: #f2f2f4; color: #333; }
-.toc { margin-top: 26pt; border-top: 1px solid #e5e5e5; padding-top: 12pt; }
+.toc { margin-top: 20pt; border-top: 1px solid #e5e5e5; padding-top: 12pt; }
 .toc .h { font-size: 9pt; color: #999; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8pt; }
 .toc .r { display: flex; justify-content: space-between; font-size: 10pt; padding: 4pt 0; border-bottom: 1px solid #f0f0f0; }
 .toc .r b { font-weight: 500; color: #111; }
@@ -30,8 +34,8 @@ html, body { background: #fff; }
 .proj .meta b { color: #333; font-weight: 500; }
 .proj .hero { margin-top: 10pt; border-radius: 8px; overflow: hidden; background: #f4f4f6; border: 1px solid #eee; }
 .proj .hero img { width: 100%; display: block; object-fit: cover; }
-.proj .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin-top: 10pt; }
-.proj .stat { padding: 8pt 10pt; border-radius: 8px; background: #f6f6f8; }
+.proj .stats { display: grid; gap: 8pt; margin-top: 10pt; padding: 0; }
+.proj .stats .stat { padding: 8pt 10pt; border-left: 0; border-radius: 8px; background: #f6f6f8; }
 .proj .stat .v { font-size: 14pt; font-weight: 600; color: #111; letter-spacing: -0.3px; word-break: keep-all; }
 .proj .stat .k { font-size: 7.5pt; color: #777; margin-top: 2pt; line-height: 1.3; }
 .proj .intro { font-size: 9.5pt; line-height: 1.7; color: #333; margin-top: 10pt; word-break: keep-all; }
@@ -51,3 +55,19 @@ html, body { background: #fff; }
 .proj .cap { font-size: 7.5pt; color: #888; margin-top: 3pt; }
 .proj .phones { display: flex; gap: 8pt; justify-content: center; }
 .proj .phones img { height: 64mm; width: auto; border-radius: 10px; border: 1px solid #e5e5e5; }
+
+.proj .chap-list { display: grid; gap: 7pt; }
+.proj .chap-list > div { display: grid; grid-template-columns: 24mm 1fr; gap: 6pt; }
+.proj .chap-list b { font-size: 9pt; font-weight: 600; color: #111; line-height: 1.6; }
+.proj .chap-list p { font-size: 8.8pt; line-height: 1.6; color: #333; margin: 0; word-break: keep-all; }
+.proj .chap h2 { font-size: 15pt; letter-spacing: -0.3px; margin: 4pt 0 0; }
+.proj .chap + .chap { margin-top: 14pt; }
+.proj .steps { columns: 2; column-gap: 12pt; margin-top: 2pt; }
+.proj .steps .sec { break-inside: avoid; margin-top: 0; padding-top: 8pt; }
+.proj .steps .b { line-height: 1.55; }
+.proj .diagram { margin-top: 12pt; }
+.proj .shots { display: flex; gap: 8pt; justify-content: center; margin-top: 12pt; }
+.proj .shots img { height: 62mm; width: auto; border-radius: 8px; border: 1px solid #e5e5e5; }
+.proj .diagram { height: 104mm; }
+.proj .diagram.signups { height: 74mm; }
+.proj .diagram .dg-card { box-shadow: none; border: 1px solid #e5e5e5; }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { site } from "@/content/site";
-import { ArrowUpRight, CloseIcon, InstagramLogo, LinkedInLogo, MailIcon } from "./Icons";
+import { ArrowUpRight, CloseIcon, GitHubLogo, InstagramLogo, MailIcon } from "./Icons";
 
 export default function ChatModal({ onClose }: { onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -20,7 +20,7 @@ export default function ChatModal({ onClose }: { onClose: () => void }) {
   }, [onClose]);
 
   const ig = site.socials.find((s) => s.id === "instagram")?.href ?? "#";
-  const li = site.socials.find((s) => s.id === "linkedin")?.href ?? "#";
+  const gh = site.socials.find((s) => s.id === "github")?.href ?? "#";
 
   return (
     <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -49,8 +49,8 @@ export default function ChatModal({ onClose }: { onClose: () => void }) {
           <a className="btn btn-outline on-white" href={ig} target="_blank" rel="noreferrer">
             <InstagramLogo width={15} height={15} /> Instagram
           </a>
-          <a className="btn btn-outline on-white" href={li} target="_blank" rel="noreferrer">
-            <LinkedInLogo width={14} height={14} /> LinkedIn
+          <a className="btn btn-outline on-white" href={gh} target="_blank" rel="noreferrer">
+            <GitHubLogo width={15} height={15} /> GitHub
           </a>
         </div>
       </div>
